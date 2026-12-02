@@ -1,4 +1,4 @@
-const CACHE_NAME = 'language-lab-v7';
+const CACHE_NAME = 'language-lab-v8';
 
 self.addEventListener('install', (e) => {
   self.skipWaiting();
