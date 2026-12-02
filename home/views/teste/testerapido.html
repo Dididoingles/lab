@@ -252,6 +252,7 @@
             border: 2px solid var(--ink);
             padding: 12px 30px;
             border-radius: 11px;
+            min-width: 500px;
             cursor: pointer;
             font-family: var(--font-title);
             font-weight: 600;
@@ -607,6 +608,12 @@
                 gap: 28px;
                 align-items: stretch;
                 min-height: calc(100dvh - 96px);
+            }
+
+            .start-btn {
+                min-width: 300px;
+                align-self: center;
+                flex:1;
             }
 
             .page:not(.is-active) { display: none; }
