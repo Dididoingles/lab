@@ -44,7 +44,7 @@
 
         .tools-grid {
             display: grid;
-            grid-template-columns: repeat(4, 3fr);
+            grid-template-columns: repeat(4, 1fr);
             gap: 12px;
         }
 
@@ -215,27 +215,78 @@
             transform: translateX(-50%) translateY(0);
         }
 
-      
         /* scrollbar */
         ::-webkit-scrollbar { width: 5px; }
         ::-webkit-scrollbar-track { background: #f1f1f12d; }
         ::-webkit-scrollbar-thumb { background: #8888882a; }
         ::-webkit-scrollbar-thumb:hover { background: #555; }
 
-        @media(max-width: 1024px) {
-            .tools-grid {
-                display: grid;
-                grid-template-columns: repeat(2, 3fr);
-                gap: 12px;
+        /* =====================================================
+           RESPONSIVIDADE
+           - Desktop grande (>1200px): 4 colunas, cards grandes
+           - Desktop médio (1025–1200px): 4 colunas
+           - Tablet (725–1024px): 4 colunas (era 2 antes)
+           - Celular (<=724px): 2 colunas
+           ===================================================== */
+
+        /* Tablet: mantém 4 colunas, mas cards ficam mais compactos
+           para caber confortavelmente sem virar 2 colunas */
+        @media (max-width: 1024px) and (min-width: 725px) {
+            body {
+                padding: 100px 40px 30px 20px;
             }
+            .tools-grid {
+                grid-template-columns: repeat(4, 1fr);
+                gap: 10px;
+            }
+            .page-title { font-size: 28px; letter-spacing: -.06em; }
+            .tool-card {
+                padding: 14px 10px 10px;
+                gap: 6px;
+                border-radius: 16px;
+            }
+            .tool-card-art {
+                width: 72%;
+                max-width: 90px;
+            }
+            .tool-card-name {
+                font-size: 12px;
+            }
+            .tool-card-desc {
+                width: 200px;
+                font-size: 12px;
+                padding: 12px 14px;
+            }
+        }
+
+        /* Celular: 2 colunas */
+        @media (max-width: 724px) {
             body {
                 padding: 100px 50px 30px 20px;
                 display: flex; flex-direction: column; justify-content: left;
                 overflow-y: auto;
                 -webkit-tap-highlight-color: transparent;
             }
-            .page-title { font-size: 28px; font-weight: 700; text-wrap: nowrap; text-align: left; letter-spacing: -.07em; line-height: 1.1; }
-            .page-subtitle { font-family: var(--font-hand); font-size: 17px; color: var(--muted); margin-bottom: 24px; max-width: 500px; line-height: 1.4; }
+            .tools-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 12px;
+            }
+            .page-title {
+                font-size: 28px;
+                font-weight: 700;
+                text-wrap: nowrap;
+                text-align: left;
+                letter-spacing: -.07em;
+                line-height: 1.1;
+            }
+            .page-subtitle {
+                font-family: var(--font-hand);
+                font-size: 17px;
+                color: var(--muted);
+                margin-bottom: 24px;
+                max-width: 500px;
+                line-height: 1.4;
+            }
         }
     </style>
 </head>
@@ -248,8 +299,6 @@
         <main class="tools-section">
             <div class="tools-grid" id="toolsGrid" aria-live="polite"></div>
         </main>
-
-       
     </section>
 
     <script>

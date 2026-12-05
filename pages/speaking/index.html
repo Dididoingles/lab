@@ -59,7 +59,7 @@
 
         .tools-grid {
             display: grid;
-            grid-template-columns: repeat(4, 3fr);
+            grid-template-columns: repeat(4, 1fr);
             gap: 12px;
         }
 
@@ -230,18 +230,53 @@
             transform: translateX(-50%) translateY(0);
         }
 
-      
-
         /* scrollbar */
         ::-webkit-scrollbar { width: 5px; }
         ::-webkit-scrollbar-track { background: #f1f1f12d; }
         ::-webkit-scrollbar-thumb { background: #8888882a; }
         ::-webkit-scrollbar-thumb:hover { background: #555; }
 
-        @media(max-width: 1024px) {
+        /* =====================================================
+           RESPONSIVIDADE
+           - Desktop (>1024px): 4 colunas, cards grandes
+           - Tablet (725–1024px): 4 colunas, cards compactos
+           - Celular (<=724px): 2 colunas
+           ===================================================== */
+
+        /* Tablet: mantém 4 colunas, compacta os cards */
+        @media (max-width: 1024px) and (min-width: 725px) {
+            body {
+                padding: 100px 40px 30px 20px;
+            }
+            .tools-grid {
+                grid-template-columns: repeat(4, 1fr);
+                gap: 10px;
+            }
+            .page-title { font-size: 28px; letter-spacing: -.06em; }
+            .tool-card {
+                padding: 14px 10px 10px;
+                gap: 6px;
+                border-radius: 16px;
+            }
+            .tool-card-art {
+                width: 72%;
+                max-width: 90px;
+            }
+            .tool-card-name {
+                font-size: 12px;
+            }
+            .tool-card-desc {
+                width: 200px;
+                font-size: 12px;
+                padding: 12px 14px;
+            }
+        }
+
+        /* Celular: 2 colunas */
+        @media (max-width: 724px) {
             .tools-grid {
                 display: grid;
-                grid-template-columns: repeat(2, 3fr);
+                grid-template-columns: repeat(2, 1fr);
                 gap: 12px;
             }
             body {
@@ -258,7 +293,7 @@
 <body>
 
     <section class="view" id="page-tools">
-        <span class="page-kicker">Reading Lab</span>
+        <span class="page-kicker">Speaking Lab</span>
         <h2 class="page-title">Laboratório de Speaking</h2>
         <p class="page-subtitle">Escolha uma ferramenta para treinar sua fala hoje</p>
         <main class="tools-section">

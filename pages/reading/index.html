@@ -59,7 +59,7 @@
 
         .tools-grid {
             display: grid;
-            grid-template-columns: repeat(4, 3fr);
+            grid-template-columns: repeat(4, 1fr);
             gap: 12px;
         }
 
@@ -237,10 +237,47 @@
         ::-webkit-scrollbar-thumb { background: #8888882a; }
         ::-webkit-scrollbar-thumb:hover { background: #555; }
 
-        @media(max-width: 1024px) {
+        /* =====================================================
+           RESPONSIVIDADE
+           - Desktop (>1024px): 4 colunas, cards grandes
+           - Tablet (725–1024px): 4 colunas, cards compactos
+           - Celular (<=724px): 2 colunas
+           ===================================================== */
+
+        /* Tablet: mantém 4 colunas, compacta os cards */
+        @media (max-width: 1024px) and (min-width: 725px) {
+            body {
+                padding: 100px 40px 30px 20px;
+            }
+            .tools-grid {
+                grid-template-columns: repeat(4, 1fr);
+                gap: 10px;
+            }
+            .page-title { font-size: 28px; letter-spacing: -.06em; }
+            .tool-card {
+                padding: 14px 10px 10px;
+                gap: 6px;
+                border-radius: 16px;
+            }
+            .tool-card-art {
+                width: 72%;
+                max-width: 90px;
+            }
+            .tool-card-name {
+                font-size: 12px;
+            }
+            .tool-card-desc {
+                width: 200px;
+                font-size: 12px;
+                padding: 12px 14px;
+            }
+        }
+
+        /* Celular: 2 colunas */
+        @media (max-width: 724px) {
             .tools-grid {
                 display: grid;
-                grid-template-columns: repeat(2, 3fr);
+                grid-template-columns: repeat(2, 1fr);
                 gap: 12px;
             }
             body {
@@ -323,15 +360,15 @@
 
             // Marca como "em breve" e impede navegação
             if (tool.soon) {
-    card.classList.add('is-soon');
-    card.removeAttribute('href');
-    card.setAttribute('role', 'link');
-    card.setAttribute('aria-disabled', 'true');
-    card.addEventListener('click', (e) => e.preventDefault());
-} else {
-    card.target = '_blank';
-    card.rel = 'noopener noreferrer';
-}
+                card.classList.add('is-soon');
+                card.removeAttribute('href');
+                card.setAttribute('role', 'link');
+                card.setAttribute('aria-disabled', 'true');
+                card.addEventListener('click', (e) => e.preventDefault());
+            } else {
+                card.target = '_blank';
+                card.rel = 'noopener noreferrer';
+            }
 
             card.setAttribute('aria-label', 'Abrir ' + tool.title + '. ' + (tool.desc || ''));
 
